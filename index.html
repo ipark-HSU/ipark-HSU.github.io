@@ -112,8 +112,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .postimg{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}
 .postbody{padding:24px 24px 24px 0}
 .pdate{font:600 14px "Space Grotesk";color:var(--acc)}
-.slides figure{flex:0 0 min(640px,88%)}
-.slides img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+.post2{display:grid;gap:16px}
+.cover{width:100%;height:auto;display:block;border-radius:14px}
 @media(max-width:860px){.post{grid-template-columns:minmax(0,1fr)}.postbody{padding:0 20px 24px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -236,18 +236,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </div></div>
 <div class="band zone"><div class="wrap">
 <h2>Activities</h2>
-<article class="post">
+<article class="post2">
+<img class="cover" src="img/insight/cover.jpg" alt="INsight 제1회 Kick-off Orientation 표지" width="1467" height="825">
+<div class="post">
 <img class="postimg" src="img/insight/2026-06-founding.jpg" alt="INsight 창립 오리엔테이션에 모인 창립 멤버와 지도교수" width="1600" height="1200">
 <div class="postbody">
 <time class="pdate">2026.06.29</time>
 <h3 style="font-size:24px;margin:6px 0 12px">INsight 창립, 첫 활동을 시작했습니다</h3>
 <p>산업시스템공학부 데이터기반 전략 학술소모임 INsight가 6명의 창립 멤버와 함께 제1회 Kick-off 오리엔테이션을 열고 활동을 시작했습니다.</p>
 <p>이날 소모임의 정체성과 비전, 여름방학 Two-Track(실전 공모전 팀, 빌드업 팀) 운영 계획, 격주로 관심 분야를 나누는 INsight Talk, 그리고 2026년 로드맵을 공유했습니다. 12월에는 공모전 최종 출품과 성과 공유회를 목표로 합니다.</p>
-<a class="btn" style="color:var(--cob2)" href="img/insight/INsight-2026-intro.pdf">소개 자료 PDF</a>
+</div>
 </div>
 </article>
-<div style="display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:32px;flex-wrap:wrap"><h3>INsight 소개 자료</h3><div class="galnav" style="margin:0"><button id="prev" aria-label="이전 슬라이드">‹</button><button id="next" aria-label="다음 슬라이드">›</button></div></div>
-<div class="gal slides" id="gal" tabindex="0" aria-label="INsight 소개 슬라이드"><figure><img src="img/insight/ot-1.jpg" alt="INsight 소개 자료 1쪽" loading="lazy" width="1467" height="825"></figure><figure><img src="img/insight/ot-2.jpg" alt="INsight 소개 자료 2쪽" loading="lazy" width="1467" height="825"></figure><figure><img src="img/insight/ot-3.jpg" alt="INsight 소개 자료 3쪽" loading="lazy" width="1467" height="825"></figure><figure><img src="img/insight/ot-4.jpg" alt="INsight 소개 자료 4쪽" loading="lazy" width="1467" height="825"></figure><figure><img src="img/insight/ot-5.jpg" alt="INsight 소개 자료 5쪽" loading="lazy" width="1467" height="825"></figure><figure><img src="img/insight/ot-6.jpg" alt="INsight 소개 자료 6쪽" loading="lazy" width="1467" height="825"></figure></div>
 </div></div>
 <div class="band"><div class="wrap">
 <h2>Join INsight</h2>
@@ -299,8 +299,6 @@ const hi=t=>esc(t).replace(/(Inchae Park\*?|박인채\*?)/g,'<b>$1</b>');
 document.getElementById('publist').innerHTML='<div class="pubnav">'+secs.map(s=>`<a href="#publications" data-go="pub-${s[0]}">${s[1]}</a>`).join('')+'</div>'+secs.map(s=>`<h3 id="pub-${s[0]}" style="margin:32px 0 8px">${s[1]}</h3><ol class="pubs" reversed>${(P[s[0]]||[]).map(e=>`<li>${hi(e[0])}${e[1]?` <a href="${esc(e[1])}">Link</a>`:''}</li>`).join('')}</ol>`).join('');
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth'})}));
 
-const gal=document.getElementById('gal');
-if(gal){const step=d=>gal.scrollBy({left:d*gal.clientWidth*.8,behavior:'smooth'});document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});}
 /* network picture */
 const s=document.getElementById('net');
 const hubs=[["Forecasting",.22,.3],["Patents",.72,.2],["Emergence",.5,.55],["Science of science",.2,.78],["Open innovation",.8,.75]];
