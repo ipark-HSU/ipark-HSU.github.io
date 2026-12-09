@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inchae Park | Hansung University</title>
+<meta name="description" content="Inchae Park, Associate Professor of Industrial & Systems Engineering at Hansung University. Technology intelligence, patent analysis and the INsight undergraduate academic club.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday academic: confident, tidy, a lab you want to join
+   IDEA an engineering datasheet crossed with a patent-citation map
+   PICTURE a live network of technology nodes, five research hubs lit in the accent
+   COLOUR cobalt #1240e0 band, white, ink #0d1220, pale #eef2ff zones, orange #ff6a1a for news
+   TYPE Space Grotesk headings + Inter / Noto Sans KR text
+   LAYOUT laptop: band with name left, network right under; phone: name, network, links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0d1220,#e8ecf8);--mut:light-dark(#4a5470,#9aa5c4);--zone:light-dark(#eef2ff,#121a33);--line:light-dark(#d6ddf2,#24304f);--cob:#1240e0;--cob2:light-dark(#1240e0,#5b82ff);--acc:#ff6a1a;--card:light-dark(#ffffff,#0f1528)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk","Noto Sans KR",sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+h3{font-size:19px}
+a{color:var(--cob2)}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.zone{background:var(--zone)}
+.mut{color:var(--mut)}
+.small{font-size:13.5px}
+header{position:sticky;top:0;z-index:5;background:var(--cob);color:#fff}
+.bar{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px)}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;color:#fff;text-decoration:none;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{color:#dfe6ff;text-decoration:none;font-size:14.5px;font-weight:500;padding:10px 10px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.14);color:#fff;outline:none}
+nav a.on{background:#fff;color:var(--cob)}
+.hero{background:var(--cob);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
+.hero p{color:#dfe6ff}
+.who{display:flex;gap:20px;align-items:center;margin-bottom:20px}
+.face{flex:none;width:96px;height:96px;border-radius:50%;background:#2b58f0;border:3px solid #fff;display:grid;place-items:center;font:700 30px "Space Grotesk";color:#fff}
+.role{font-size:15px;color:#dfe6ff;margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;font-weight:600;font-size:14.5px;text-decoration:none;border:1.5px solid currentColor}
+.hero .btn{color:#fff}
+.hero .btn.solid{background:#fff;color:var(--cob);border-color:#fff}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--zone);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin-bottom:6px}
+a.card{text-decoration:none;color:inherit;display:block;transition:border-color .15s}
+a.card:hover{border-color:var(--cob2)}
+.news{list-style:none;margin:0;padding:0}
+.news li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.news time{font:600 14px "Space Grotesk";color:var(--acc);white-space:nowrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:5px;background:var(--zone);color:var(--cob2);margin-right:6px;white-space:nowrap}
+.sample{display:inline-block;font-size:13px;color:var(--mut);border:1px dashed var(--line);border-radius:6px;padding:3px 10px;margin:4px 0 16px}
+.cv{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 16px;margin:0}
+.cv dt{font:600 14.5px "Space Grotesk";color:var(--cob2);white-space:nowrap}
+.cv dd{margin:0 0 10px}
+.mem{text-align:center}
+.mem .face{width:84px;height:84px;margin:0 auto 12px;font-size:24px;border:0;background:var(--zone);color:var(--cob2)}
+.mem b{display:block;font-size:16px}
+.role2{font-size:13.5px;color:var(--acc);font-weight:600}
+.big{font:700 clamp(36px,5vw,52px)/1 "Space Grotesk";color:var(--cob2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px}
+.stat{border-top:3px solid var(--cob2);padding-top:10px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 22px 22px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--cob2)}
+.tl .yr{font:600 14px "Space Grotesk";color:var(--mut);white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13.5px Inter,"Noto Sans KR";color:var(--mut)}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal figure{flex:0 0 min(340px,82%);scroll-snap-align:start;margin:0}
+.gal svg{width:100%;height:auto;border-radius:10px;display:block}
+.gal figcaption{font-size:14px;margin-top:8px}
+.galnav{display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px}
+.galnav button{min-width:44px;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.galnav button:focus-visible{outline:3px solid var(--cob2)}
+.page{display:none}
+.page.on{display:block}
+footer{background:var(--cob);color:#dfe6ff;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:860px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.fig{min-height:280px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:12.5px}.stack td:empty{display:none}.cv{grid-template-columns:minmax(0,1fr)}.cv dd{margin-bottom:14px}.news li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mut)}
+.pubs{margin:0;padding-left:1.3em}
+.pubs li{padding:8px 0;border-bottom:1px solid var(--line)}
+.pubs li::marker{color:var(--mut);font-size:13px}
+.pubs a{white-space:nowrap;font-size:14px;margin-left:4px}
+.pubnav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.pubnav a{font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#home">Inchae Park</a>
+<nav id="nav">
+<a href="#home">Home</a><a href="#members">Members</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#insight">INsight</a><a href="#courses">Courses</a><a href="#contact">Contact</a>
+</nav></div></header>
+
+<main>
+<!-- HOME -->
+<section class="page" id="p-home">
+<div class="hero band"><div class="wrap">
+<div>
+<div class="who"><div class="face" aria-hidden="true">IP</div>
+<div><h1>Inchae Park, Ph.D.</h1><div class="role">Associate Professor · Division of Industrial &amp; Systems Engineering, College of IT Engineering · Hansung University</div></div></div>
+<p>I study how technologies emerge and converge, using patents, papers and data to forecast where innovation goes next.</p>
+<p>특허와 논문 데이터로 신흥 기술을 조기에 탐지하고 예측하는 기술 인텔리전스를 연구합니다.</p>
+<div class="links">
+<a class="btn solid" href="#insight">INsight 학술소모임</a>
+<a class="btn" href="https://scholar.google.com/citations?user=HfKgWZkAAAAJ&amp;hl=ko">Google Scholar</a>
+<a class="btn" href="http://kr.linkedin.com/in/inchaepark/">LinkedIn</a>
+<a class="btn" href="https://www.researchgate.net/profile/Inchae_Park">ResearchGate</a>
+</div>
+</div>
+<div class="fig" id="net" role="img" aria-label="연구 주제 다섯 개를 중심으로 한 기술 네트워크 그림"></div>
+</div></div>
+
+<div class="band"><div class="wrap grid2">
+<div>
+<h2>News</h2>
+<ul class="news">
+<li><time>2026.12</time><div><span class="tag">Talk</span>대한산업공학회(부산 BPEX)에서 "보유 기술 역량 기반 기업의 신규 분야 진입 기회 도출" 발표</div></li>
+<li><time>2026.09</time><div><span class="tag">Patent</span>강화 학습 기반 특허 인용 네트워크 분석으로 기술 발전 궤적을 도출하는 시스템 특허 등록</div></li>
+<li><time>2026.03</time><div><span class="tag">Program</span>중소벤처기업부 중소기업 계약학과 사업 시작 (Program Director)</div></li>
+<li><time>2026</time><div><span class="tag">Paper</span>Application of internationalization indicators for R&amp;D activities based on patent data, <i>Technology Analysis &amp; Strategic Management</i> (SSCI)</div></li>
+<li><time>2025.02</time><div><span class="tag">Sabbatical</span>Research Scientist at TechNext, Inc., Arlington, VA (to Jan. 2026)</div></li>
+</ul>
+</div>
+<div>
+<h2>Research interests</h2>
+<div class="chips">
+<span class="chip">Technology intelligence &amp; forecasting</span><span class="chip">Patent analysis &amp; scientometrics</span><span class="chip">Technology emergence &amp; convergence</span><span class="chip">Science of science</span><span class="chip">Collaborative R&amp;D, open innovation</span>
+</div>
+<div class="grid3" style="grid-template-columns:minmax(0,1fr);margin-top:24px;gap:12px">
+<a class="card" href="#insight"><h3>INsight 학술소모임</h3><span class="mut small">활동 소식, 성과, 멤버 소개</span></a>
+<a class="card" href="#courses"><h3>Courses</h3><span class="mut small">담당 강의 목록</span></a>
+<a class="card" href="#contact"><h3>Contact</h3><span class="mut small">연구실 위치와 연락처</span></a>
+</div>
+</div>
+</div></div>
+</section>
+
+<!-- MEMBERS -->
+<section class="page" id="p-members">
+<div class="band"><div class="wrap grid2">
+<div>
+<h2>Professor</h2>
+<p class="mut">Inchae Park, Ph.D. · 박인채</p>
+<dl class="cv">
+<dt>Education</dt><dd>Doctor of Engineering in Industrial &amp; Systems Engineering, Dongguk University-Seoul (Aug. 2017)<br>Bachelor of Science in Industrial &amp; Systems Engineering, Dongguk University-Seoul (Aug. 2011)</dd>
+<dt>2019–present</dt><dd>Associate Professor, Division of Industrial and Systems Engineering, Hansung University</dd>
+<dt>2025–2026</dt><dd>Research Scientist, <a href="https://www.technext.ai/">TechNext, Inc.</a>, Arlington, VA (sabbatical leave)</dd>
+<dt>2018</dt><dd>Postdoctoral Associate, Institute for Data, Systems, and Society (IDSS), MIT</dd>
+</dl>
+</div>
+<div class="card zone" style="border:0">
+<h3>Dissertation</h3>
+<p class="small">Methodology for Technological Opportunity Discovery Using Patent Analysis: Technological Opportunities on Technological Collaboration, Promising Technology, and Converging Technology (2017)</p>
+</div>
+</div></div>
+<div class="band zone"><div class="wrap">
+<h2>INsight members</h2>
+<div class="empty">INsight 멤버 소개를 준비하고 있습니다.</div>
+</div></div>
+</section>
+
+<!-- RESEARCH -->
+<section class="page" id="p-research">
+<div class="band"><div class="wrap">
+<h2>Research</h2>
+<p class="mut">Data-driven methods for seeing technology change early.</p>
+<div class="grid3" style="margin-top:20px">
+<div class="card"><h3>Technology intelligence &amp; forecasting</h3><p class="small mut">Detecting emerging technology domains from patents and papers, including deep reinforcement learning for technology intelligence.</p></div>
+<div class="card"><h3>Patent analysis &amp; scientometrics</h3><p class="small mut">Extracting technology objectives and solutions from patent text, and indicators of R&amp;D internationalization.</p></div>
+<div class="card"><h3>Convergence &amp; open innovation</h3><p class="small mut">How fields converge, how collaborative R&amp;D forms, and what the science of science says about it.</p></div>
+</div>
+</div></div>
+<div class="band zone"><div class="wrap grid2">
+<div><h2>Projects</h2><p class="mut">Research projects and education programs, newest first.</p></div>
+<ol class="tl" id="proj"></ol>
+</div></div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section class="page" id="p-publications">
+<div class="band"><div class="wrap">
+<h2>Publications</h2>
+<p class="mut">* corresponding author or presenter · <a href="https://scholar.google.com/citations?user=HfKgWZkAAAAJ&amp;hl=ko">Google Scholar</a></p>
+<div class="stats" id="pubstats" style="margin:24px 0"></div>
+<div id="publist"></div>
+</div></div>
+</section>
+
+<!-- INSIGHT -->
+<section class="page" id="p-insight">
+<div class="hero band"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+<div>
+<h1>INsight</h1>
+<p style="font-size:18px;margin-top:12px">한성대학교 학부 학술소모임 · 지도교수 박인채</p>
+<p>INsight 학생들의 활동과 성과를 이곳에 모아 소개합니다.</p>
+</div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Achievements</h2>
+<div class="empty">수상 소식과 언론 보도를 준비하고 있습니다.</div>
+</div></div>
+<div class="band zone"><div class="wrap">
+<h2>Activities</h2>
+<div class="empty">학기별 활동 사진을 준비하고 있습니다.</div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Join INsight</h2>
+<p>가입 문의는 <a href="mailto:ipark@hansung.ac.kr">ipark@hansung.ac.kr</a> 로 보내 주세요.</p>
+</div></div>
+</section>
+
+<!-- COURSES -->
+<section class="page" id="p-courses">
+<div class="band"><div class="wrap">
+<h2>Courses</h2>
+<div class="empty">강의 목록을 준비하고 있습니다.</div>
+</div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="p-contact">
+<div class="band"><div class="wrap">
+<h2>Contact</h2>
+<dl class="cv">
+<dt>Address</dt><dd>Division of Industrial &amp; Systems Engineering, Hansung University<br>116 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul 02876, Korea</dd>
+<dt>Email</dt><dd><a href="mailto:ipark@hansung.ac.kr">ipark@hansung.ac.kr</a></dd>
+<dt>Profiles</dt><dd><a href="https://scholar.google.com/citations?user=HfKgWZkAAAAJ&amp;hl=ko">Google Scholar</a> · <a href="http://kr.linkedin.com/in/inchaepark/">LinkedIn</a> · <a href="https://www.researchgate.net/profile/Inchae_Park">ResearchGate</a></dd>
+</dl>
+</div></div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+<span>© 2026 Inchae Park · Hansung University</span><span>ipark@hansung.ac.kr</span>
+</div></footer>
+
+<script src="pubs.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const proj=[["2026–","Contract-based graduate program for SMEs (중소기업 계약학과)","Ministry of SMEs and Startups · Program Director"],["2025–2026","Early detection and forecasting of emerging technology domains","TechNext, Inc. · Principal Investigator (sabbatical)"],["2023–2024","Extracting and clustering keywords on technology objectives and solutions from patent data","Ministry of SMEs and Startups · Principal Investigator"],["2021–2024","Deep reinforcement learning algorithms for technology intelligence","National Research Foundation of Korea · Principal Investigator"],["2021–2022","Job analysis management system using RPA","Ministry of SMEs and Startups · Principal Investigator"],["2021","Discovering R&D internationalization indicators from patent data","WIPS · Principal Investigator"],["2019–2022","Intellectual property education leading university","Korean Intellectual Property Office · Associate Director"]];
+document.getElementById('proj').innerHTML=proj.map(p=>`<li><div class="yr">${esc(p[0])}</div><b>${esc(p[1])}</b><div class="small mut">${esc(p[2])}</div></li>`).join('');
+const P=window.PUBS||{};
+const secs=[["intl","International journals"],["kr","Korean journals"],["conf","Conference papers"],["patent","Patents"],["seminar","Invited seminars"]];
+document.getElementById('pubstats').innerHTML=secs.map(s=>`<div class="stat"><div class="big">${(P[s[0]]||[]).length}</div><div class="small mut">${s[1]}</div></div>`).join('');
+const hi=t=>esc(t).replace(/(Inchae Park\*?|박인채\*?)/g,'<b>$1</b>');
+document.getElementById('publist').innerHTML='<div class="pubnav">'+secs.map(s=>`<a href="#publications" data-go="pub-${s[0]}">${s[1]}</a>`).join('')+'</div>'+secs.map(s=>`<h3 id="pub-${s[0]}" style="margin:32px 0 8px">${s[1]}</h3><ol class="pubs" reversed>${(P[s[0]]||[]).map(e=>`<li>${hi(e[0])}${e[1]?` <a href="${esc(e[1])}">Link</a>`:''}</li>`).join('')}</ol>`).join('');
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth'})}));
+
+/* network picture */
+const s=document.getElementById('net');
+const hubs=[["Forecasting",.22,.3],["Patents",.72,.2],["Emergence",.5,.55],["Science of science",.2,.78],["Open innovation",.8,.75]];
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const pts=[];for(let i=0;i<70;i++)pts.push([rnd(),rnd(),rnd()]);
+const draw=()=>{
+const W=s.clientWidth,H=s.clientHeight;if(!W)return;const m=W<520?18:28,X=x=>m+x*(W-2*m),Y=y=>m+y*(H-2*m);
+let e='',d='';
+for(const p of pts){let best=null,bd=9;hubs.forEach(h=>{const q=(p[0]-h[1])**2+(p[1]-h[2])**2;if(q<bd){bd=q;best=h}});e+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(best[1])}" y2="${Y(best[2])}" stroke="#fff" stroke-opacity=".18"/>`;d+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${2+p[2]*3}" fill="#fff" fill-opacity="${.35+p[2]*.4}"/>`}
+for(let i=0;i<hubs.length;i++)for(let j=i+1;j<hubs.length;j++)e+=`<line x1="${X(hubs[i][1])}" y1="${Y(hubs[i][2])}" x2="${X(hubs[j][1])}" y2="${Y(hubs[j][2])}" stroke="#fff" stroke-opacity=".35" stroke-dasharray="3 5"/>`;
+const hl=hubs.map((h,i)=>{const x=X(h[1]),y=Y(h[2]),r=i===2?16:11,lab=W<520?h[0].split(' ')[0]:h[0],anc=h[1]>.6?'end':h[1]<.3?'start':'middle';return `<circle cx="${x}" cy="${y}" r="${r+8}" fill="#ff6a1a" fill-opacity=".22"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ff6a1a" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+r+22}" text-anchor="${anc}" font-size="14" font-weight="600" fill="#fff" style="paint-order:stroke;stroke:#1240e0;stroke-width:4px" font-family="Space Grotesk, sans-serif">${esc(lab)}</text>`}).join('');
+s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${e}${d}${hl}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+/* routing */
+const pages=['home','members','research','publications','insight','courses','contact'];
+const route=()=>{let h=location.hash.slice(1);if(!pages.includes(h))h='home';
+document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
+document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+window.scrollTo(0,0);if(h==='home')draw()};
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
