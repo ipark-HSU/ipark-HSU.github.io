@@ -179,6 +179,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </div>
 <div class="grid3" style="grid-template-columns:minmax(0,1fr);margin-top:24px;gap:12px">
 <a class="card" href="#insight"><h3>INsight 학술소모임</h3><span class="mut small">산업시스템공학부 데이터기반 전략 학술소모임</span></a>
+<a class="card" href="#projects"><h3>Projects</h3><span class="mut small">연구과제와 교육사업 7건</span></a>
 <a class="card" href="#courses"><h3>Courses</h3><span class="mut small">현재 학부 7과목, 대학원 3과목 개설</span></a>
 <a class="card" href="#contact"><h3>Contact</h3><span class="mut small">연구실 위치와 연락처</span></a>
 </div>
@@ -219,14 +220,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <div class="band"><div class="wrap">
 <h2>Research</h2>
 <p class="mut">Data-driven methods for seeing technology change early.</p>
+<p><a class="btn" style="color:var(--cob2)" href="#projects">Projects (연구과제·교육사업) 보기</a></p>
 <div class="grid3" style="margin-top:20px">
 <div class="card"><h3>Technology intelligence &amp; forecasting</h3><p class="small mut">Detecting emerging technology domains from patents and papers, including deep reinforcement learning for technology intelligence.</p></div>
 <div class="card"><h3>Patent analysis &amp; scientometrics</h3><p class="small mut">Extracting technology objectives and solutions from patent text, and indicators of R&amp;D internationalization.</p></div>
 <div class="card"><h3>Convergence &amp; open innovation</h3><p class="small mut">How fields converge, how collaborative R&amp;D forms, and what the science of science says about it.</p></div>
 </div>
 </div></div>
-<div class="band zone"><div class="wrap grid2">
-<div><h2>Projects</h2><p class="mut">Research projects and education programs, newest first.</p></div>
+<div class="band zone" id="projects"><div class="wrap grid2">
+<div><h2>Projects</h2><p class="mut">연구과제 5건과 교육사업 2건입니다. 최근 과제부터 적었습니다.</p></div>
 <ol class="tl" id="proj"></ol>
 </div></div>
 </section>
@@ -372,8 +374,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const proj=[["2026–","Contract-based graduate program for SMEs (중소기업 계약학과)","Ministry of SMEs and Startups · Program Director"],["2025–2026","Early detection and forecasting of emerging technology domains","TechNext, Inc. · Principal Investigator (sabbatical)"],["2023–2024","Extracting and clustering keywords on technology objectives and solutions from patent data","Ministry of SMEs and Startups · Principal Investigator"],["2021–2024","Deep reinforcement learning algorithms for technology intelligence","National Research Foundation of Korea · Principal Investigator"],["2021–2022","Job analysis management system using RPA","Ministry of SMEs and Startups · Principal Investigator"],["2021","Discovering R&D internationalization indicators from patent data","WIPS · Principal Investigator"],["2019–2022","Intellectual property education leading university","Korean Intellectual Property Office · Associate Director"]];
-document.getElementById('proj').innerHTML=proj.map(p=>`<li><div class="yr">${esc(p[0])}</div><b>${esc(p[1])}</b><div class="small mut">${esc(p[2])}</div></li>`).join('');
+const proj=[["2026.03 –", "교육사업", "중소기업계약학과 (한성대학교 스마트제조혁신컨설팅학과)", "", "중소벤처기업부 (Ministry of SMEs and Startups) · Program Director"], ["2025.02 – 2026.01", "연구과제", "Early Detection and Forecasting of Emerging Technology Domains", "", "TechNext, Inc., Arlington, VA, USA · Principal Investigator (sabbatical leave)"], ["2023.09 – 2024.05", "연구과제", "특허 데이터를 활용한 기술개발의 목적 및 해결수단에 관한 키워드 추출 및 군집화 방법론 개발", "Development of Methodology for Extracting and Clustering Keywords on Objective and Solution for Technology Development using Patent Data", "중소벤처기업부 (Ministry of SMEs and Startups) · Principal Investigator"], ["2021.09 – 2024.02", "연구과제", "심층강화학습 기반의 기술인텔리전스 알고리듬 개발", "Development of a Deep Reinforcement Learning based Algorithms for Technology Intelligence", "한국연구재단 (National Research Foundation of Korea) · Principal Investigator"], ["2021.10 – 2022.04", "연구과제", "RPA 기술 적용 직무분석관리시스템 JMS(Job Evaluation Management System) 개발", "", "중소벤처기업부 (Ministry of SMEs and Startups) · Principal Investigator"], ["2021.07 – 2021.10", "연구과제", "Build 지표/지수 발굴에 관한 연구 (특허데이터 기반 R&D활동 국제화 지표/지수 발굴)", "", "㈜윕스 (WIPS: Worldwide Intellectual Property Service) · Principal Investigator"], ["2019.01 – 2022.12", "교육사업", "지식재산교육선도대학", "Intellectual Property Education Leading University", "특허청 (Korean Intellectual Property Office) · Associate Director"]];
+document.getElementById('proj').innerHTML=proj.map(p=>`<li><div class="yr">${esc(p[0])} <span class="tag">${esc(p[1])}</span></div><b>${esc(p[2])}</b>${p[3]?`<div class="small">${esc(p[3])}</div>`:''}<div class="small mut">${esc(p[4])}</div></li>`).join('');
 const P=window.PUBS||{};
 const secs=[["intl","International journals"],["kr","Korean journals"],["conf","Conference papers"],["patent","Patents"],["seminar","Invited seminars"]];
 document.getElementById('pubstats').innerHTML=secs.map(s=>`<div class="stat"><div class="big">${(P[s[0]]||[]).length}</div><div class="small mut">${s[1]}</div></div>`).join('');
@@ -398,10 +400,10 @@ const ro=new ResizeObserver(draw);ro.observe(s);
 
 /* routing */
 const pages=['home','members','research','publications','insight','courses','contact'];
-const route=()=>{let h=location.hash.slice(1);if(!pages.includes(h))h='home';
+const route=()=>{let h=location.hash.slice(1);const sub=h==='projects';if(sub)h='research';if(!pages.includes(h))h='home';
 document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
 document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
-window.scrollTo(0,0);if(h==='home')draw()};
+if(sub)document.getElementById('projects').scrollIntoView();else window.scrollTo(0,0);if(h==='home')draw()};
 window.addEventListener('hashchange',route);route();
 }
 </script>
