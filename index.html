@@ -124,6 +124,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .awgrid img.wide{grid-column:span 2;aspect-ratio:4/3}
 .awbody p{max-width:75ch}
 @media(max-width:700px){.awgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.awgrid img.wide{grid-column:1/-1;aspect-ratio:4/3}}
+.face.photo{width:112px;height:112px;object-fit:cover;object-position:50% 20%;padding:0;background:#fff}
+.prof{display:flex;gap:20px;align-items:center;margin-bottom:24px}
+.prof img{width:132px;height:170px;object-fit:cover;border-radius:12px;flex:none;border:1px solid var(--line)}
+@media(max-width:600px){.face.photo{width:84px;height:84px}.prof img{width:104px;height:134px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -139,7 +143,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="page" id="p-home">
 <div class="hero band"><div class="wrap">
 <div>
-<div class="who"><div class="face" aria-hidden="true">IP</div>
+<div class="who"><img class="face photo" src="img/profile.jpg" alt="박인채 교수 사진" width="413" height="531">
 <div><h1>Inchae Park, Ph.D.</h1><div class="role">Associate Professor · Division of Industrial &amp; Systems Engineering, College of IT Engineering · Hansung University</div></div></div>
 <p>I study how technologies emerge and converge, using patents, papers and data to forecast where innovation goes next.</p>
 <p>특허와 논문 데이터로 신흥 기술을 조기에 탐지하고 예측하는 기술 인텔리전스를 연구합니다.</p>
@@ -184,8 +188,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="page" id="p-members">
 <div class="band"><div class="wrap grid2">
 <div>
-<h2>Professor</h2>
-<p class="mut">Inchae Park, Ph.D. · 박인채</p>
+<div class="prof"><img src="img/profile.jpg" alt="박인채 교수 사진" width="413" height="531"><div><h2>Professor</h2>
+<p class="mut" style="margin:0">Inchae Park, Ph.D. · 박인채</p><p class="small mut" style="margin:6px 0 0">Associate Professor, Hansung University</p></div></div>
 <dl class="cv">
 <dt>Education</dt><dd>Doctor of Engineering in Industrial &amp; Systems Engineering, Dongguk University-Seoul (Aug. 2017)<br>Bachelor of Science in Industrial &amp; Systems Engineering, Dongguk University-Seoul (Aug. 2011)</dd>
 <dt>2019–present</dt><dd>Associate Professor, Division of Industrial and Systems Engineering, Hansung University</dd>
