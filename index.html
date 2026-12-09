@@ -104,7 +104,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .pubnav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .pubnav a{font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
 .courses{list-style:none;margin:12px 0 0;padding:0;columns:2 12em;column-gap:24px}
-.courses li{padding:8px 0;border-top:1px solid var(--line);break-inside:avoid}
+.courses.one{columns:1}
+.clab{font:600 13.5px Inter,"Noto Sans KR";color:var(--cob2);margin:18px 0 0}
+.courses li{padding:8px 0;border-top:1px solid var(--line);break-inside:avoid;color:var(--mut)}
+.courses li b{color:var(--ink);font-weight:600}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -152,7 +155,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </div>
 <div class="grid3" style="grid-template-columns:minmax(0,1fr);margin-top:24px;gap:12px">
 <a class="card" href="#insight"><h3>INsight 학술소모임</h3><span class="mut small">활동 소식, 성과, 멤버 소개</span></a>
-<a class="card" href="#courses"><h3>Courses</h3><span class="mut small">학부 15개, 대학원 5개 강의</span></a>
+<a class="card" href="#courses"><h3>Courses</h3><span class="mut small">현재 학부 7과목, 대학원 3과목 개설</span></a>
 <a class="card" href="#contact"><h3>Contact</h3><span class="mut small">연구실 위치와 연락처</span></a>
 </div>
 </div>
@@ -237,11 +240,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="page" id="p-courses">
 <div class="band"><div class="wrap">
 <h2>Courses</h2>
-<p class="mut">한성대학교에서 2019년부터 맡은 강의입니다. 최근에 개설한 과목부터 적었습니다.</p>
+<p class="mut">한성대학교에서 2019년부터 맡은 강의입니다. <b style="color:var(--ink)">굵은 글씨</b>는 현재 개설 중인 과목입니다.</p>
 <div class="grid2" style="margin-top:20px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
-<div class="card"><h3>Undergraduate · 학부 <span class="tag">15</span></h3><ul class="courses"><li>기술경영</li><li>생산빅데이터</li><li>공학프로그래밍</li><li>생산빅데이터분석및실습</li><li>지식재산입문</li><li>지식재산권개론</li><li>특허정보 분석 및 활용</li><li>서비스혁신컨설팅실무</li><li>기술경영컨설팅</li><li>특허빅데이터어낼리틱스</li><li>아이디어 기술사업화</li><li>경영과지식재산</li><li>Idea제품화와 지식재산</li><li>특허가치평가</li><li>창업과지식재산</li></ul></div>
-<div class="card"><h3>Graduate · 대학원 <span class="tag">5</span></h3><ul class="courses"><li>빅데이터분석</li><li>기술경영컨설팅</li><li>비즈니스어낼리틱스</li><li>스마트융합특허활용전략</li><li>특허맵분석</li></ul></div>
-</div>
+<div class="card"><h3>Undergraduate · 학부</h3><ul class="courses"><li><b>기술경영</b></li><li><b>생산빅데이터</b></li><li><b>공학프로그래밍</b></li><li><b>생산빅데이터분석및실습</b></li><li><b>지식재산입문</b></li><li><b>지식재산권개론</b></li><li><b>특허정보 분석 및 활용</b></li><li>서비스혁신컨설팅실무</li><li>기술경영컨설팅</li><li>특허빅데이터어낼리틱스</li><li>아이디어 기술사업화</li><li>경영과지식재산</li><li>Idea제품화와 지식재산</li><li>특허가치평가</li><li>창업과지식재산</li></ul></div>
+<div class="card"><h3>Graduate · 대학원</h3>
+<p class="clab">박사과정</p><ul class="courses one"><li><b>빅데이터분석</b></li><li><b>기술경영컨설팅</b></li></ul>
+<p class="clab">석사과정</p><ul class="courses one"><li><b>비즈니스어낼리틱스</b></li></ul>
+<p class="clab">이전 개설</p><ul class="courses one"><li>스마트융합특허활용전략</li><li>특허맵분석</li></ul></div>
 </div></div>
 </section>
 
