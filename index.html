@@ -138,7 +138,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <header><div class="bar">
 <a class="logo" href="#home">Inchae Park</a>
 <nav id="nav">
-<a href="#home">Home</a><a href="#members">Members</a><a href="#project">Project</a><a href="#publications">Publications</a><a href="#insight">INsight</a><a href="#courses">Courses</a><a href="#contact">Contact</a>
+<a href="#home">Home</a><a href="#members">Members</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#insight">INsight</a><a href="#courses">Courses</a><a href="#contact">Contact</a>
 </nav></div></header>
 
 <main>
@@ -179,7 +179,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </div>
 <div class="grid3" style="grid-template-columns:minmax(0,1fr);margin-top:24px;gap:12px">
 <a class="card" href="#insight"><h3>INsight 학술소모임</h3><span class="mut small">산업시스템공학부 데이터기반 전략 학술소모임</span></a>
-<a class="card" href="#projects"><h3>Projects</h3><span class="mut small">연구과제와 교육사업 7건</span></a>
+<a class="card" href="#project-list"><h3>Projects</h3><span class="mut small">연구과제와 교육사업 7건</span></a>
 <a class="card" href="#courses"><h3>Courses</h3><span class="mut small">현재 학부 7과목, 대학원 3과목 개설</span></a>
 <a class="card" href="#contact"><h3>Contact</h3><span class="mut small">연구실 위치와 연락처</span></a>
 </div>
@@ -222,19 +222,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </section>
 
 <!-- RESEARCH -->
-<section class="page" id="p-project">
+<section class="page" id="p-projects">
 <div class="band"><div class="wrap">
-<h2>Project</h2>
+<h2>Projects</h2>
 <p class="mut">Data-driven methods for seeing technology change early.</p>
-<p><a class="btn" style="color:var(--cob2)" href="#projects">Projects (연구과제·교육사업) 보기</a></p>
+<p><a class="btn" style="color:var(--cob2)" href="#project-list">연구과제·교육사업 목록 보기</a></p>
 <div class="grid3" style="margin-top:20px">
 <div class="card"><h3>Technology intelligence &amp; forecasting</h3><p class="small mut">Detecting emerging technology domains from patents and papers, including deep reinforcement learning for technology intelligence.</p></div>
 <div class="card"><h3>Patent analysis &amp; scientometrics</h3><p class="small mut">Extracting technology objectives and solutions from patent text, and indicators of R&amp;D internationalization.</p></div>
 <div class="card"><h3>Convergence &amp; open innovation</h3><p class="small mut">How fields converge, how collaborative R&amp;D forms, and what the science of science says about it.</p></div>
 </div>
 </div></div>
-<div class="band zone" id="projects"><div class="wrap grid2">
-<div><h2>Projects</h2><p class="mut">연구과제 5건과 교육사업 2건입니다. 최근 과제부터 적었습니다.</p></div>
+<div class="band zone" id="project-list"><div class="wrap grid2">
+<div><h2>연구과제·교육사업</h2><p class="mut">연구과제 5건과 교육사업 2건입니다. 최근 과제부터 적었습니다.</p></div>
 <ol class="tl" id="proj"></ol>
 </div></div>
 </section>
@@ -401,11 +401,11 @@ s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${e}${d}${hl}</svg>
 const ro=new ResizeObserver(draw);ro.observe(s);
 
 /* routing */
-const pages=['home','members','project','publications','insight','courses','contact'];
-const route=()=>{let h=location.hash.slice(1);if(h==='research')h='project';const sub=h==='projects';if(sub)h='project';if(!pages.includes(h))h='home';
+const pages=['home','members','projects','publications','insight','courses','contact'];
+const route=()=>{let h=location.hash.slice(1);if(h==='research'||h==='project')h='projects';const sub=h==='project-list';if(sub)h='projects';if(!pages.includes(h))h='home';
 document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+h));
 document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
-if(sub)document.getElementById('projects').scrollIntoView();else window.scrollTo(0,0);if(h==='home')draw()};
+if(sub)document.getElementById('project-list').scrollIntoView();else window.scrollTo(0,0);if(h==='home')draw()};
 window.addEventListener('hashchange',route);route();
 }
 </script>
